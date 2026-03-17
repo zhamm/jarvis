@@ -1,0 +1,26 @@
+# Core
+PyYAML>=6.0
+asyncio-mqtt>=0.16.1
+paho-mqtt>=1.6.1
+
+# Audio
+pyaudio>=0.2.13
+webrtcvad>=2.0.10
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Wake Word (fully offline)
+openwakeword>=0.6.0
+
+# Speech to Text (whisper.cpp Python bindings)
+pywhispercpp>=1.2.0
+
+# LLM (llama.cpp Python bindings)
+llama-cpp-python>=0.2.0
+
+# Text to Speech
+piper-tts>=1.2.0
+pathvalidate>=3.0.0
+
+# Database
+aiosqlite>=0.19.0

@@ -1,0 +1,90 @@
+# Jarvis Assistant Configuration
+# Jetson Orin Nano 8GB
+
+wake_word:
+  # openwakeword - fully offline, no API key needed
+  # Optional: path to a custom .onnx wake word model
+  # model_path: "models/my_wake_word.onnx"
+  threshold: 0.5
+
+audio:
+  # ALSA device names - run `arecord -l` and `aplay -l` to find yours
+  input_device: "plughw:2,0"
+  output_device: "plughw:2,0"
+  alsa_card: 2
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 512
+
+vad:
+  # WebRTC VAD aggressiveness: 0 (least), 1, 2, 3 (most)
+  aggressiveness: 2
+  # Seconds of silence before stopping recording
+  silence_timeout: 1.5
+  # Max recording duration in seconds
+  max_duration: 30
+
+stt:
+  # Path to whisper.cpp model
+  model_path: "models/ggml-tiny.en.bin"
+  language: "en"
+  # Number of threads for whisper.cpp
+  threads: 4
+
+llm:
+  # Path to llama.cpp GGUF model
+  model_path: "models/Llama-3.2-3B-Instruct-Q4_K_S.gguf"
+  # Context window size
+  context_size: 2048
+  # Number of GPU layers to offload (-1 = all)
+  gpu_layers: -1
+  # Number of threads
+  threads: 4
+  # Max tokens to generate (lower = faster response)
+  max_tokens: 96
+  temperature: 0.7
+  system_prompt: |
+    You are Jarvis, a voice assistant on a Jetson device.
+    You control IoT devices, run scripts, query databases, and answer questions.
+    ALWAYS reply in one or two short sentences. Be direct. No lists or formatting.
+
+tts:
+  # Path to Piper TTS model (high quality = more natural, medium = faster)
+  model_path: "models/en_US-lessac-high.onnx"
+  # Speech rate multiplier (>1.0 = faster, <1.0 = slower/more natural)
+  speed: 0.75
+  # Volume (0.0 to 1.0)
+  volume: 0.6
+
+# Seconds to listen for follow-up after a response (0 = disable)
+follow_up_timeout: 5
+
+mqtt:
+  broker: "localhost"
+  port: 1883
+  # Topic prefix for IoT commands
+  topic_prefix: "jarvis/iot"
+  # Device definitions
+  devices:
+    dock_lights:
+      topic: "jarvis/iot/dock_lights"
+      on_payload: '{"state": "ON"}'
+      off_payload: '{"state": "OFF"}'
+    front_porch:
+      topic: "jarvis/iot/front_porch"
+      on_payload: '{"state": "ON"}'
+      off_payload: '{"state": "OFF"}'
+
+database:
+  path: "data/jarvis.db"
+
+scripts:
+  directory: "scripts"
+  # Allowed scripts (whitelist for security)
+  allowed:
+    - "show_camera.sh"
+    - "system_status.sh"
+
+logging:
+  level: "INFO"
+  file: "logs/jarvis.log"
